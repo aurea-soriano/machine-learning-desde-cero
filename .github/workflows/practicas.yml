@@ -1,0 +1,45 @@
+name: Verificar prácticas de Machine Learning
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Verificar notebooks
+        run: python verificar.py
+
+      - name: Generar animaciones
+        run: python animar.py
+
+      - name: Ejecutar notebooks
+        run: python ejecutar.py
+
+      - name: Construir libro interactivo
+        run: python libro.py
+
+      - name: Validar resultados
+        run: python comprobar.py
